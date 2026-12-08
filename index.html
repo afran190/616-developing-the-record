@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>Developing the Record | Developing The Record</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-parchment.8506113b.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-parchment.8506113b.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="modulepreload" href="./_observablehq/client.a056ab77.js">
+<link rel="modulepreload" href="./_observablehq/runtime.13bc3751.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.3a5bae2b.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.2/172963d6.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.a43d632f.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.19/2e9f152c.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.2/4a4147a2.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/604cb63b.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.5/52d144d7.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.1/c0e5fbdf.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.1/321ca391.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.2/468a53d3.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.1/91613843.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.3/8e79d948.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.6/d6c84ddb.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.2/a70bd0ef.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.1/47229f37.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.2/ca4f77fd.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.2/eef84249.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.1/c1b23a7b.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.3/b1442952.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.2/e07dc79e.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.3/d3b0a1aa.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.2/6de199be.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.1/9eb769d3.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.2/93595b54.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.2/80bafd54.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.2/8bf3f736.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.3/d15d690b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.1/287966da.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.1/c4158eb5.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.1/a41eab18.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.1/acaa76bc.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.1/d561e9cd.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.2/ea7e7cf7.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.2/f861168f.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.1/c1f09323.js">
+<link rel="icon" href="./_file/observable.1af93621.png" type="image/png" sizes="32x32">
+<script type="module">
+
+import {define} from "./_observablehq/client.a056ab77.js";
+import {registerFile} from "./_observablehq/stdlib.3a5bae2b.js";
+
+registerFile("./artists.csv", {"name":"./artists.csv","mimeType":"text/csv","path":"./_file/artists.eb857fdb.csv","lastModified":1796749346916,"size":275425});
+registerFile("./photographs_slim.csv", {"name":"./photographs_slim.csv","mimeType":"text/csv","path":"./_file/photographs_slim.261abb23.csv","lastModified":1796749348287,"size":8449778});
+
+define({id: "28e64da6", inputs: ["FileAttachment"], outputs: ["photos"], body: (FileAttachment) => {
+const photos = FileAttachment("./photographs_slim.csv").csv({typed: true});
+return {photos};
+}});
+
+define({id: "49ac02aa", inputs: ["FileAttachment"], outputs: ["artists"], body: (FileAttachment) => {
+const artists = FileAttachment("./artists.csv").csv({typed: true});
+return {artists};
+}});
+
+define({id: "c98fcabe", outputs: ["style"], body: () => {
+const style = {
+  museums: ["MoMA", "The Met", "Carnegie"],
+  genders: ["Female", "Male", "Unknown"],
+  genderColors: ["#F0609A", "#0E6E9E", "#9C7CE8"],
+  plum: "#3B2B63",
+  lightLine: "#cfc6e0"
+};
+return {style};
+}});
+
+define({id: "3bb9d00b", inputs: ["d3","photos"], outputs: ["coverage"], body: (d3,photos) => {
+const coverage = (() => {
+  const labels = {
+    "museum record": "Recorded by the museum",
+    "matched to MoMA": "Matched to MoMA records"
+  };
+  
+  const counts = d3.rollups(
+    photos,
+    (v) => v.length,
+    (d) => d.museum,
+    (d) => labels[d.gender_source] ?? "No gender available"
+  );
+  
+  return counts.flatMap(([museum, sources]) => {
+    const total = d3.sum(sources, ([, n]) => n);
+    return sources.map(([source, count]) => ({museum, source, count, share: count / total}));
+  });
+})();
+return {coverage};
+}});
+
+define({id: "012e48e4", inputs: ["display","Plot","width","style","coverage"], body: (display,Plot,width,style,coverage) => {
+{
+  const sources = ["Recorded by the museum", "Matched to MoMA records", "No gender available"];
+  const label = (keep) => (d) => (d.share > 0.08 && keep(d.source) ? `${Math.round(d.share * 100)}%` : "");
+
+  display(Plot.plot({
+    width,
+    height: 230,
+    marginLeft: 80,
+    x: {percent: true, label: "Share of each museum's photographs (%)"},
+    y: {domain: style.museums, label: null},
+    color: {domain: sources, range: [style.plum, "#9C7CE8", "#E4DFEE"], legend: true},
+    marks: [
+      Plot.barX(coverage, Plot.stackX({
+        x: "share", y: "museum", fill: "source", order: sources, inset: 1,
+        channels: {Photographs: (d) => d.count.toLocaleString()},
+        tip: {format: {x: (d) => `${d.toFixed(0)}%`}}
+      })),
+      // Percent labels: white on the dark segments, plum on the light one
+      Plot.text(coverage, Plot.stackX({
+        x: "share", y: "museum", z: "source", order: sources,
+        text: label((s) => s !== "No gender available"), fill: "white", fontWeight: 600
+      })),
+      Plot.text(coverage, Plot.stackX({
+        x: "share", y: "museum", z: "source", order: sources,
+        text: label((s) => s === "No gender available"), fill: style.plum, fontWeight: 600
+      }))
+    ]
+  }));
+}
+}});
+
+define({id: "4c53eac1", inputs: ["view","Inputs"], outputs: ["networkFilter"], body: (view,Inputs) => {
+const networkFilter = view(Inputs.radio(["Held by two or more museums", "Held by all three"], {
+  label: "Show",
+  value: "Held by two or more museums"
+}));
+return {networkFilter};
+}});
+
+define({id: "ae8d6684", inputs: ["networkFilter","artists","style"], outputs: ["networkData"], body: (networkFilter,artists,style) => {
+const networkData = (() => {
+  const minMuseums = networkFilter === "Held by all three" ? 3 : 2;
+  const columns = {"MoMA": "works_moma", "The Met": "works_the_met", "Carnegie": "works_carnegie"};
+  const women = artists.filter((d) => d.gender === "Female" && d.museum_count >= minMuseums);
+
+  const nodes = [
+    ...style.museums.map((id) => ({id, type: "museum"})),
+    ...women.map((d) => ({id: d.artist, type: "photographer", total: d.total_works, museums: d.museum_count, nationality: d.nationality}))
+  ];
+  const links = women.flatMap((d) => style.museums
+    .filter((m) => d[columns[m]] > 0)
+    .map((m) => ({source: m, target: d.artist, works: d[columns[m]]})));
+
+  return {nodes, links, minMuseums};
+})();
+return {networkData};
+}});
+
+define({id: "efeee637", inputs: ["width","networkData","d3","html","style","invalidation","display"], body: (width,networkData,d3,html,style,invalidation,display) => {
+{
+  const height = Math.max(520, Math.min(680, width * 0.75));
+  const {minMuseums} = networkData;
+  const nodes = networkData.nodes.map((d) => ({...d}));   // copies, so dragging doesn't change the data cell
+  const links = networkData.links.map((d) => ({...d}));
+
+  // Museums sit at the corners of a triangle; photographers settle between them
+  const anchor = {"MoMA": [width * 0.22, height * 0.3], "The Met": [width * 0.78, height * 0.3], "Carnegie": [width * 0.5, height * 0.85]};
+  nodes.forEach((d) => { if (d.type === "museum") [d.fx, d.fy] = anchor[d.id]; });
+
+  const radius = d3.scaleSqrt().domain([0, d3.max(nodes, (d) => d.total || 0)]).range([3, 16]);
+  const thickness = d3.scaleSqrt().domain([1, d3.max(links, (d) => d.works)]).range([0.75, 7]);
+
+  const simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id((d) => d.id).distance(minMuseums === 3 ? 190 : 130).strength(minMuseums === 3 ? 0.05 : 0.12))
+    .force("charge", d3.forceManyBody().strength(minMuseums === 3 ? -260 : -28))
+    .force("collide", d3.forceCollide((d) => (d.type === "museum" ? 46 : radius(d.total) + (minMuseums === 3 ? 22 : 2))));
+
+  // A wrapper div holds the reset button, the chart, and a tooltip
+  const wrapper = html`<div style="position: relative;"></div>`;
+  const resetButton = html`<button>Reset view</button>`;
+  const tip = html`<div style="position:absolute; pointer-events:none; display:none; background:${style.plum}; color:white; font:13px sans-serif; line-height:1.4; padding:6px 9px; border-radius:6px; max-width:240px;"></div>`;
+
+  const svg = d3.create("svg")
+    .attr("viewBox", [0, 0, width, height])
+    .attr("width", width)
+    .attr("height", height)
+    .style("font", "12px sans-serif");
+
+  const zoomLayer = svg.append("g");
+  const zoom = d3.zoom()
+    .scaleExtent([0.5, 5])
+    .on("zoom", (event) => zoomLayer.attr("transform", event.transform));
+  svg.call(zoom);
+  resetButton.onclick = () => svg.transition().duration(750).call(zoom.transform, d3.zoomIdentity);
+
+  const link = zoomLayer.append("g")
+    .attr("stroke", style.lightLine).attr("stroke-opacity", 0.55)
+    .selectAll("line").data(links).join("line")
+      .attr("stroke-width", (d) => thickness(d.works));
+
+  const node = zoomLayer.append("g")
+    .selectAll("circle").data(nodes).join("circle")
+      .attr("r", 0)                                            // start at 0 so they can grow in
+      .attr("fill", (d) => (d.type === "museum" ? style.plum : style.genderColors[0]))
+      .attr("stroke", "white")
+      .attr("stroke-width", 1.5)
+      .style("cursor", "grab");
+
+  // Entrance: museums appear first, then photographers grow in one after another
+  node.transition().duration(600).delay((d, i) => (d.type === "museum" ? 0 : 150 + i * 4))
+    .attr("r", (d) => (d.type === "museum" ? 40 : radius(d.total)));
+
+  // Labels: museums always; photographers only in the "all three" view (hover shows names otherwise)
+  const label = zoomLayer.append("g").attr("pointer-events", "none")
+    .selectAll("text").data(nodes.filter((d) => d.type === "museum" || minMuseums === 3)).join("text")
+      .attr("text-anchor", "middle")
+      .attr("font-weight", (d) => (d.type === "museum" ? 600 : 500))
+      .attr("font-size", (d) => (d.type === "museum" ? 14 : 11))
+      .attr("fill", (d) => (d.type === "museum" ? "white" : "#241d33"))
+      .style("stroke", (d) => (d.type === "museum" ? "none" : "var(--theme-background)"))
+      .attr("stroke-width", 3)
+      .attr("paint-order", "stroke")
+      .text((d) => d.id);
+
+  // Hover: highlight a node's links, fade everything else, show a tooltip
+  const linked = (a, b) => links.some((l) => (l.source === a && l.target === b) || (l.source === b && l.target === a));
+  node
+    .on("mouseover", (event, d) => {
+      node.attr("opacity", (o) => (o === d || linked(d, o) ? 1 : 0.15));
+      label.attr("opacity", (o) => (o === d || linked(d, o) ? 1 : 0.15));
+      link.attr("stroke", (l) => (l.source === d || l.target === d ? style.plum : style.lightLine))
+          .attr("stroke-opacity", (l) => (l.source === d || l.target === d ? 0.9 : 0.08));
+      tip.innerHTML = d.type === "museum"
+        ? `<b>${d.id}</b><br>${links.filter((l) => l.source === d).length} women photographers shown`
+        : `<b>${d.id}</b><br>${d.nationality ? d.nationality + "<br>" : ""}` +
+          links.filter((l) => l.target === d).map((l) => `${l.source.id}: ${l.works.toLocaleString()}`).join("<br>");
+      tip.style.display = "block";
+    })
+    .on("mousemove", (event) => {
+      const [x, y] = d3.pointer(event, wrapper);
+      tip.style.left = `${x + 14}px`;
+      tip.style.top = `${y + 14}px`;
+    })
+    .on("mouseout", () => {
+      node.attr("opacity", 1);
+      label.attr("opacity", 1);
+      link.attr("stroke", style.lightLine).attr("stroke-opacity", 0.55);
+      tip.style.display = "none";
+    });
+
+  // Drag photographers (museums stay pinned at the corners)
+  node.call(d3.drag()
+    .filter((event, d) => d.type !== "museum")
+    .on("start", (event) => { if (!event.active) simulation.alphaTarget(0.3).restart(); })
+    .on("drag", (event) => { event.subject.fx = event.x; event.subject.fy = event.y; })
+    .on("end", (event) => {
+      if (!event.active) simulation.alphaTarget(0);
+      event.subject.fx = null; event.subject.fy = null;
+    }));
+
+  // Every tick, move everything to its new position
+  simulation.on("tick", () => {
+    link.attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y)
+        .attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y);
+    node.attr("cx", (d) => d.x).attr("cy", (d) => d.y);
+    label.attr("x", (d) => d.x)
+         .attr("y", (d) => (d.type === "museum" ? d.y + 5 : d.y - radius(d.total) - 4));
+  });
+
+  invalidation.then(() => simulation.stop());   // stop the simulation if this cell runs again
+
+  wrapper.append(resetButton, svg.node(), tip);
+  display(wrapper);
+}
+}});
+
+define({id: "5b27075c", inputs: ["view","Inputs"], outputs: ["treeView"], body: (view,Inputs) => {
+const treeView = view(Inputs.radio(["Photographs by women", "All photographs"], {
+  label: "Show",
+  value: "Photographs by women"
+}));
+return {treeView};
+}});
+
+define({id: "f53565cd", inputs: ["treeView","photos","d3","style"], outputs: ["treeData"], body: (treeView,photos,d3,style) => {
+const treeData = (() => {
+  const rows = treeView === "Photographs by women" ? photos.filter((d) => d.gender === "Female") : photos;
+  return {
+    name: treeView,
+    children: d3.rollups(rows, (v) => v.length, (d) => d.museum, (d) => d.process)
+      .sort((a, b) => style.museums.indexOf(a[0]) - style.museums.indexOf(b[0]))
+      .map(([museum, processes]) => ({
+        name: museum,
+        children: processes
+          .map(([process, count]) => ({name: process, value: count}))
+          .sort((a, b) => b.value - a.value)
+      }))
+  };
+})();
+return {treeData};
+}});
+
+define({id: "e325e7a0", inputs: ["width","d3","treeData","treeView","style","display","html"], body: (width,d3,treeData,treeView,style,display,html) => {
+{
+  const drawWidth = Math.max(760, width);   // the labels need room; narrow screens scroll sideways
+  const height = 640;
+  const marginLeft = 60;
+  const marginRight = 290;
+
+  const root = d3.hierarchy(treeData).sum((d) => d.value);
+  d3.tree().size([height - 32, drawWidth - marginLeft - marginRight])(root);
+
+  const radius = d3.scaleSqrt().domain([0, d3.max(root.leaves(), (d) => d.value)]).range([2.5, 18]);
+  const r = (d) => (d.depth === 0 ? 7 : d.depth === 1 ? 9 : radius(d.value));
+  const leafColor = treeView === "Photographs by women" ? style.genderColors[0] : "#9C7CE8";
+
+  const svg = d3.create("svg")
+    .attr("viewBox", [0, 0, drawWidth, height])
+    .attr("width", drawWidth)
+    .attr("height", height)
+    .style("font", "12px sans-serif")
+    .style("max-width", "none");
+
+  const g = svg.append("g").attr("transform", `translate(${marginLeft},16)`);
+
+  // Links grow out from the root
+  g.append("g")
+    .attr("fill", "none").attr("stroke", style.lightLine).attr("stroke-width", 1.5)
+    .selectAll("path").data(root.links()).join("path")
+      .attr("d", d3.linkHorizontal().x((d) => d.y).y((d) => d.x))
+      .attr("opacity", 0)
+    .transition().duration(600).delay((d) => d.target.depth * 400)
+      .attr("opacity", 1);
+
+  // Nodes fade in one level after another
+  const node = g.append("g")
+    .selectAll("g").data(root.descendants()).join("g")
+      .attr("transform", (d) => `translate(${d.y},${d.x})`)
+      .attr("opacity", 0);
+  node.transition().duration(600).delay((d) => d.depth * 400).attr("opacity", 1);
+
+  node.append("circle")
+    .attr("r", r)
+    .attr("fill", (d) => (d.depth < 2 ? style.plum : leafColor))
+    .attr("stroke", "white")
+    .attr("stroke-width", 1.5);
+
+  // Labels: the root above its dot, museums to the left, processes to the right
+  node.append("text")
+    .attr("dy", "0.32em")
+    .attr("x", (d) => (d.depth === 0 ? -8 : d.children ? -(r(d) + 6) : r(d) + 6))
+    .attr("y", (d) => (d.depth === 0 ? -16 : 0))
+    .attr("text-anchor", (d) => (d.depth === 0 || !d.children ? "start" : "end"))
+    .attr("font-weight", (d) => (d.depth < 2 ? 600 : 400))
+    .attr("font-size", (d) => (d.depth === 1 ? 14 : 12))
+    .style("stroke", "var(--theme-background)").attr("stroke-width", 3).attr("paint-order", "stroke")
+    .text((d) => (d.depth === 0 ? d.data.name : `${d.data.name} (${d.value.toLocaleString()})`));
+
+  // Hover: outline the dot; the tooltip (SVG title) gives the count and share
+  node.append("title")
+    .text((d) => `${d.data.name}\n${d.value.toLocaleString()} photographs` +
+      (d.parent ? `\n${Math.round((d.value / d.parent.value) * 100)}% of ${d.parent.data.name}` : ""));
+  node
+    .on("mouseover", function () { d3.select(this).select("circle").attr("stroke", style.plum).attr("stroke-width", 2.5); })
+    .on("mouseout", function () { d3.select(this).select("circle").attr("stroke", "white").attr("stroke-width", 1.5); });
+
+  display(html`<div style="overflow-x: auto;">${svg.node()}</div>`);
+}
+}});
+
+</script>
+</head>
+<body>
+<div id="observablehq-center">
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type)[id], h2:first-child[id], :not(h1) + h2[id]">
+<nav>
+<div>Contents</div>
+<ol>
+<li class="observablehq-secondary-link"><a href="#01-the-records-are-incomplete">01: The Records are Incomplete</a></li>
+<li class="observablehq-secondary-link"><a href="#02-the-shared-canon">02: The Shared Canon</a></li>
+<li class="observablehq-secondary-link"><a href="#03-how-they-worked">03 · How they worked</a></li>
+<li class="observablehq-secondary-link"><a href="#04-what-the-records-leave-out">04: What the Records Leave Out...</a></li>
+</ol>
+</nav>
+</aside>
+<main id="observablehq-main" class="observablehq">
+<h1 id="developing-the-record" tabindex="-1"><a class="observablehq-header-anchor" href="#developing-the-record">Developing the Record</a></h1>
+<h3 id="women-photographers-in-the-collections-of-mo-ma-the-metropolitan-museum-of-art-and-the-carnegie-museum-of-art-as-told-by-the-museums-own-open-data" tabindex="-1"><a class="observablehq-header-anchor" href="#women-photographers-in-the-collections-of-mo-ma-the-metropolitan-museum-of-art-and-the-carnegie-museum-of-art-as-told-by-the-museums-own-open-data">Women photographers in the collections of MoMA, The Metropolitan Museum of Art, and the Carnegie Museum of Art, as told by the museums' own open data</a></h3>
+<p>By: Alexa Frankelis</p>
+<p>Museums publish their collection records as open data, and it is tempting to read those records as a neutral census of what a museum owns. They are closer to a photograph: a picture of the collection taken from one angle, with some things in focus and others left out of the frame.</p>
+<p>This project combines the open-access records of three museums into one table of <strong>78,065 photographs</strong> and asks two questions. How well do these collections represent women photographers? And how much can the records themselves tell us?</p>
+<div class="observablehq observablehq--block"><!--:28e64da6:--></div>
+<div class="observablehq observablehq--block"><!--:49ac02aa:--></div>
+<div class="observablehq observablehq--block"><!--:c98fcabe:--></div>
+<h2 id="01-the-records-are-incomplete" tabindex="-1"><a class="observablehq-header-anchor" href="#01-the-records-are-incomplete">01: The Records are Incomplete</a></h2>
+<p>Before counting women photographers, I had to find out which records say who made a photograph and what that person's gender was. Only MoMA records an artist's gender. The Met and the Carnegie do not have a gender field at all.</p>
+<p>To fill the gap, I matched each photographer's name against MoMA's artist records. That works for well-known photographers MoMA also collects, but anyone MoMA does not hold stays unknown. Hover over a bar to see the counts.</p>
+<div class="observablehq observablehq--block"><!--:3bb9d00b:--></div>
+<div class="observablehq observablehq--block"><!--:012e48e4:--></div>
+<p>More than half of the Met's and the Carnegie's photographs have no gender available, so every percentage after this point describes only the photographs where gender is known.</p>
+<h2 id="02-the-shared-canon" tabindex="-1"><a class="observablehq-header-anchor" href="#02-the-shared-canon">02: The Shared Canon</a></h2>
+<p>Matching names across museums shows which women photographers more than one institution has chosen to collect. In this network, the three large circles are the museums and each pink dot is a woman photographer held by at least two of them. Lines connect a photographer to each museum that holds her work, and thicker lines mean more photographs.</p>
+<p>125 women are held by two of the museums. Only 20 are held by all three, and they sit in the middle: Berenice Abbott, Frances Benjamin Johnston, Helen Levitt, Gertrude Käsebier, Julia Margaret Cameron, Cindy Sherman, and others. Hover over a dot to see her connections, drag to rearrange, and scroll to zoom.</p>
+<div class="observablehq observablehq--block"><!--:4c53eac1:--></div>
+<div class="observablehq observablehq--block"><!--:ae8d6684:--></div>
+<div class="observablehq observablehq--block"><!--:efeee637:--></div>
+<h2 id="03-how-they-worked" tabindex="-1"><a class="observablehq-header-anchor" href="#03-how-they-worked">03 · How they worked</a></h2>
+<p>Grouping each photograph's medium into a photographic process shows what kinds of objects each museum holds. Switch between photographs by women and the full collection to compare. Circle size shows the number of photographs.</p>
+<div class="observablehq observablehq--block"><!--:5b27075c:--></div>
+<div class="observablehq observablehq--block"><!--:f53565cd:--></div>
+<div class="observablehq observablehq--block"><!--:e325e7a0:--></div>
+<p>Gelatin silver prints dominate everywhere, but the Met stands out: it holds more cyanotypes by women (158) than albumen prints by women (80). Almost all of those cyanotypes (155) are by Anna Atkins, whose cyanotype studies of algae from the 1840s are among the earliest photographically illustrated books.</p>
+<h2 id="04-what-the-records-leave-out" tabindex="-1"><a class="observablehq-header-anchor" href="#04-what-the-records-leave-out">04: What the Records Leave Out...</a></h2>
+<p>Where gender is known, women made about 16% of MoMA's photographs, 11% of the Carnegie's, and 8% of the Met's. Only 20 women are held by all three museums. The biggest finding, though, is in the metadata: two of the three institutions do not record gender at all, so their history of collecting women can only be estimated.</p>
+<p>Better records would make better questions possible. Linking artists to shared authority files such as Wikidata or the Getty's Union List of Artist Names would let researchers compare collections without depending on one museum's catalog.</p>
+<h3 id="data-and-methods-to-note" tabindex="-1"><a class="observablehq-header-anchor" href="#data-and-methods-to-note">Data &amp; Methods to Note:</a></h3>
+<ul>
+<li><strong>Sources:</strong> MoMA Artworks (open data on GitHub), The Met Open Access collection (MetObjects.csv), and the Carnegie Museum of Art collection data (Kaggle).</li>
+<li><strong>Combining the data:</strong> the three source files hold over 600,000 records together, too large to load in a notebook. In a preprocessing step, each was filtered to photographs and its columns were standardized into one table of 78,065 rows (photographs_slim.csv) and a table of 4,764 photographers (artists.csv). Every chart in this notebook is computed from those two tables in JavaScript, with D3 and Observable Plot.</li>
+<li><strong>Filtering:</strong> MoMA: classification "Photograph" (35,030). The Met: classification beginning with "Photographs", which leaves out negatives, albums, and books (38,200). Carnegie: classification "photographs" (4,835).</li>
+<li><strong>Artists:</strong> the first listed artist is kept. Names were normalized (lowercase, no accents or punctuation) to match photographers across museums.</li>
+<li><strong>Gender:</strong> MoMA's own field, or a match to a MoMA artist with a recorded gender. Women MoMA does not collect remain unknown, so the Met and Carnegie figures are undercounts.</li>
+<li><strong>Processes:</strong> each museum's medium text was grouped by keyword into eleven photographic processes.</li>
+<li><strong>Left out:</strong> the Harvard Art Museums data, because the available file had no artist column and covered only a 5,000-object sample.</li>
+</ul>
+</main>
+<footer id="observablehq-footer">
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-08T13:59:57">Dec 8, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>
